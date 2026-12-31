@@ -1,0 +1,41 @@
+HƯỚNG DẪN BUILD VÀ CHẠY MÔ PHỎNG PLATFORMIO / WOKWI
+
+1. Mở dự án
+- Mở Visual Studio Code.
+- Chọn File > Open Folder... và mở thư mục chứa platformio.ini, diagram.json, sketch.ino.
+- Chờ PlatformIO tải cấu hình và các thư viện lần đầu.
+
+2. Build chương trình ESP32
+Cách dùng giao diện VS Code:
+- Nhấn Ctrl+Shift+P.
+- Tìm và chọn PlatformIO: Build.
+- Chờ đến khi Terminal hiện SUCCESS.
+
+Cách dùng Terminal PowerShell:
+- Mở Terminal tại thư mục dự án (đường dẫn phải có platformio.ini).
+- Chạy:
+  pio run
+- Nếu PowerShell báo không nhận lệnh pio, chạy lệnh đầy đủ:
+  & "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe" run
+
+Build thành công sẽ tạo firmware tại:
+.pio\build\esp32dev\firmware.bin
+
+3. Chạy mô phỏng Wokwi
+- Mở diagram.json trong VS Code.
+- Bấm nút tam giác xanh ▶ của Wokwi Diagram Editor.
+- Nếu vừa sửa sketch.ino, hãy build lại trước khi bấm ▶ để Wokwi dùng firmware mới.
+- Nhấn nút SOS trên sơ đồ để bật/tắt cảnh báo thủ công.
+
+4. Thử các cảm biến mô phỏng
+- Ba núm từ trên xuống là BPM, SpO2 và TEMP.
+- Chỉnh BPM vượt 55–110, SpO2 thấp hơn 94%, hoặc nhiệt độ từ 38,0 °C để thử cảnh báo.
+- Khi cảnh báo hoạt động, LED đỏ và còi sẽ bật. Nút SOS giữ trạng thái cảnh báo cho đến lần bấm tiếp theo.
+- OLED hiển thị các chỉ số, trạng thái và giờ nếu Wi-Fi/NTP mô phỏng kết nối được.
+
+5. Nếu gặp lỗi
+- Lỗi biên dịch: xem dòng đầu tiên có chữ error trong Terminal; sửa lỗi rồi chạy lại pio run.
+- Wokwi chưa cập nhật chương trình: chạy PlatformIO: Build thành công rồi đóng/mở lại diagram.json và bấm ▶.
+- Nếu Wokwi báo license expired, đó là vấn đề giấy phép Wokwi; build PlatformIO vẫn có thể thành công.
+
+Các tệp cấu hình chính: platformio.ini (build ESP32), wokwi.toml (đường dẫn firmware), diagram.json (mạch), sketch.ino (chương trình).
